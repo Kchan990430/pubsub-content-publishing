@@ -1,0 +1,40 @@
+{
+  "info": {
+    "name": "Async Pub/Sub — Content Publishing",
+    "description": "Publish content, then GET activity to watch the background subscribers (cache, search, email) complete.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5080" }
+  ],
+  "item": [
+    {
+      "name": "POST /content/publish",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/content/publish", "host": ["{{baseUrl}}"], "path": ["content", "publish"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"page-001\",\n  \"title\": \"Welcome to the Blog\",\n  \"body\": \"This is our first post.\\nThanks for reading.\",\n  \"language\": \"en\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /content/activity",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/content/activity", "host": ["{{baseUrl}}"], "path": ["content", "activity"] }
+      }
+    },
+    {
+      "name": "GET /",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] }
+      }
+    }
+  ]
+}

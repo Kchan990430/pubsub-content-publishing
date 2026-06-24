@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:5080
+
+### POST /content/publish
+POST {{baseUrl}}/content/publish
+Content-Type: application/json
+
+{
+  "id": "page-001",
+  "title": "Welcome to the Blog",
+  "body": "This is our first post.\nThanks for reading.",
+  "language": "en"
+}
+
+### GET /content/activity
+GET {{baseUrl}}/content/activity
+
+### GET /
+GET {{baseUrl}}/
